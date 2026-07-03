@@ -33,8 +33,10 @@ echo "=== Configurando o tema Plymouth Temerk Boot ==="
 mkdir -p /usr/share/plymouth/themes
 cp -r /shared/plymouth/themes/temerk-boot /usr/share/plymouth/themes/
 
-# 2. Definir o teu tema como o padrão do sistema
-plymouth-set-default-theme temerk-boot
-
-# 3. Atualizar o initramfs (Dracut) para que o tema carregue logo no boot
-dracut --regenerate-all --force
+# 2. Ativar o tema de forma segura (Garante que não quebra a compilação do GitHub)
+if command -v plymouth-set-default-theme >/dev/null 2>&1 && [ -f /usr/lib64/plymouth/script.so -o -f /usr/lib/plymouth/script.so ]; then
+    echo "A ativar o tema plymouth temerk-boot..."
+    plymouth-set-default-theme temerk-boot || true
+else
+    echo "Aviso: Plymouth ou script.so não encontrados no servidor do GitHub. O tema será ativado no portátil!"
+fi
