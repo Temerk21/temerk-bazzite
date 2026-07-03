@@ -25,3 +25,16 @@ dnf5 install -y tmux
 #### Example for enabling a System Unit File
 
 systemctl enable podman.socket
+
+# === Configuração do Tema de Boot Personalizado (Temerk OS) ===
+echo "=== Configurando o tema Plymouth Temerk Boot ==="
+
+# 1. Mover a pasta do tema para o diretório padrão do Fedora/Bazzite
+mkdir -p /usr/share/plymouth/themes
+cp -r /shared/plymouth/themes/temerk-boot /usr/share/plymouth/themes/
+
+# 2. Definir o teu tema como o padrão do sistema
+plymouth-set-default-theme temerk-boot
+
+# 3. Atualizar o initramfs (Dracut) para que o tema carregue logo no boot
+dracut --regenerate-all --force
