@@ -1,0 +1,41 @@
+# Configuração do ecrã e fundo preto
+Window.SetBackgroundTopColor(0.0, 0.0, 0.0);
+Window.SetBackgroundBottomColor(0.0, 0.0, 0.0);
+
+# Carregar as 300 imagens na memória
+for (i = 1; i <= 300; i++) {
+  # Isto vai ler de ezgif-frame-001.png até ezgif-frame-300.png
+  if (i < 10)
+    filename = "ezgif-frame-00" + i + ".png";
+  else if (i < 100)
+    filename = "ezgif-frame-0" + i + ".png";
+  else
+    filename = "ezgif-frame-" + i + ".png";
+  
+  anim_images[i] = Image(filename);
+}
+
+# Criar o objeto visual no centro do ecrã
+screen_width = Window.GetWidth();
+screen_height = Window.GetHeight();
+anim_sprite = Sprite();
+
+# Função que o Plymouth executa repetidamente para rodar a animação
+progress = 1;
+func refresh_callback () {
+  # Define a imagem atual do loop
+  anim_sprite.SetImage(anim_images[progress]);
+  
+  # Centraliza a imagem no ecrã automaticamente
+  image_width = anim_images[progress].GetWidth();
+  image_height = anim_images[progress].GetHeight();
+  anim_sprite.SetPosition((screen_width / 2) - (image_width / 2), (screen_height / 2) - (image_height / 2), 15);
+  
+  # Avança para a próxima imagem. Se chegar a 300, volta à primeira (loop)
+  progress++;
+  if (progress > 300) {
+    progress = 1;
+  }
+}
+
+Plymouth.SetRefreshFunction(refresh_callback);
